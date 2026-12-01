@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="101 -16 536 536" role="img" aria-labelledby="title">
+  <title id="title">ATLAS by NovaTec</title>
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2=".8" gradientUnits="objectBoundingBox">
+      <stop stop-color="#10e7eb"/><stop offset=".36" stop-color="#006d79"/><stop offset=".72" stop-color="#042a36"/><stop offset="1" stop-color="#00303b"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2=".85" y2=".85">
+      <stop stop-color="#fff"/><stop offset=".42" stop-color="#f8f9fc"/><stop offset=".75" stop-color="#dce5ee"/><stop offset="1" stop-color="#99afc0"/>
+    </linearGradient>
+    <linearGradient id="lower" x1=".25" y1="0" x2=".68" y2="1">
+      <stop stop-color="#68899d"/><stop offset=".47" stop-color="#c6d4e1"/><stop offset="1" stop-color="#f4f7fb"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="1" x2=".87" y2=".15">
+      <stop stop-color="#008399"/><stop offset=".24" stop-color="#00bed0"/><stop offset=".68" stop-color="#00edfa"/><stop offset="1" stop-color="#00def0"/>
+    </linearGradient>
+    <linearGradient id="triangle" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#00f5ff"/><stop offset=".35" stop-color="#00d9ed"/><stop offset="1" stop-color="#00899f"/>
+    </linearGradient>
+  </defs>
+  <!-- Silver A with a dark teal bevel. -->
+  <path d="M391 60 Q396 51 402 61 L629 442 Q633 450 622 450 H515 Q508 450 503 443 L395 241 L278 443 Q274 450 265 450 H165 Q155 450 160 442 Z" fill="url(#edge)"/>
+  <path d="M396 63 L622 441 H524 L395 210 L265 441 H166 Z" fill="url(#silver)" stroke="#dffbff" stroke-width="1.1" stroke-linejoin="round"/>
+  <!-- Shading on the two feet beneath the orbit. -->
+  <path d="M211 364 L166 441 H265 L311 360 Z" fill="url(#lower)"/>
+  <path d="M454 322 L531 285 L622 441 H524 Z" fill="url(#lower)"/>
+  <path d="M166 441 H265 M524 441 H622" fill="none" stroke="#eaf9ff" stroke-width="1.1"/>
+  <!-- Separate triangular insert. -->
+  <path d="M390 361 Q396 355 402 361 L477 432 Q483 440 473 443 H309 Q299 442 306 434 Z" fill="#043c49" stroke="#006473" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M391 364 Q396 360 400 364 L473 436 H311 Z" fill="url(#triangle)" stroke="#02dbe7" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Dark underside of the sweeping arc. -->
+  <path d="M106 401 C246 360 418 297 508 239 C551 212 583 173 548 162 C529 155 510 155 490 155 Q486 153 490 151 C527 139 566 145 590 158 C632 180 630 218 595 252 C523 325 315 391 108 405 Z" fill="#003541" stroke="#075765" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Turquoise orbit. -->
+  <path d="M107 401 C239 360 418 295 509 239 C553 212 582 174 549 162 C533 155 512 154 490 154 C522 145 564 145 588 157 C625 176 629 208 598 239 C531 309 323 385 107 401 Z" fill="url(#orbit)" stroke="#009caf" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M111 400 C241 361 418 296 509 239 C553 212 582 174 549 162" fill="none" stroke="#69faff" stroke-width="1.1" opacity=".78"/>
+</svg>

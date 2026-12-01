@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATLAS — Explora el mundo · Países, culturas y curiosidades</title>
+    <meta
+      name="description"
+      content="Explora países, banderas, capitales, idiomas, monedas y curiosidades geográficas verificables del mundo con ATLAS en una interfaz editorial clara y rápida."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#FFFFFF" />
+
+    <!-- Open Graph / Redes sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="ATLAS" />
+    <meta property="og:title" content="ATLAS — Explora el mundo" />
+    <meta
+      property="og:description"
+      content="Descubre países, datos demográficos, culturas y curiosidades geográficas verificadas de todo el planeta."
+    />
+    <meta property="og:image" content="assets/images/hero-landscape-poster.webp" />
+    <meta
+      property="og:image:alt"
+      content="Vista aérea de los acantilados de Moher sobre aguas azul oceánico en Irlanda"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ATLAS — Explora el mundo" />
+    <meta
+      name="twitter:description"
+      content="Descubre países, banderas, capitales, lenguas y curiosidades geográficas verificables."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/atlas-favicon.svg" />
+    <link rel="shortcut icon" href="favicon.svg" />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/images/hero-landscape-poster.webp"
+      fetchpriority="high"
+    />
+
+    <!-- Tipografía editorial (Newsreader) + interfaz moderna (Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ATLAS — Explora el mundo",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es",
+        "description": "Aplicación web interactiva en español para explorar países, banderas, datos geográficos, culturas y curiosidades verificables del mundo."
+      }
+    </script>
+
+    <script defer src="assets/icons/lucide-atlas.js"></script>
+    <script defer src="js/data.js"></script>
+    <script defer src="js/api.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#inicio" class="brand" aria-label="ATLAS — Explora el mundo, ir al inicio">
+          <picture class="brand__picture">
+            <source srcset="assets/icons/logo-atlas.webp" type="image/webp" />
+            <img
+              src="assets/icons/logo-atlas.png"
+              alt=""
+              width="66"
+              height="45"
+              class="brand__mark"
+              decoding="async"
+            />
+          </picture>
+          <span class="brand__text">
+            <span class="brand__name">ATLAS</span>
+            <span class="brand__tagline">Explora el mundo</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="nav-toggle__icon-open" data-lucide="menu"></span>
+          <span class="nav-toggle__icon-close" data-lucide="x"></span>
+        </button>
+
+        <nav id="primary-nav" class="site-nav" aria-label="Navegación principal">
+          <ul class="nav-list">
+            <li><a href="#inicio" class="nav-link is-active">Inicio</a></li>
+            <li><a href="#explorar" class="nav-link">Explorar países</a></li>
+            <li><a href="#curiosidades" class="nav-link">Curiosidades</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido-principal">
+      <!-- Hero editorial panorámico -->
+      <section id="inicio" class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="hero__intro">
+            <div class="hero__headline-col">
+              <h1 id="hero-title" class="hero__title">
+                Descubre la geografía y las culturas vivas de cada país del mundo
+              </h1>
+            </div>
+            <div class="hero__copy-col">
+              <p class="hero__description">
+                Consulta datos reales sobre población, capitales, lenguas, monedas y fronteras. Filtra por continente o déjate sorprender por un destino al azar.
+              </p>
+              <div class="hero__actions">
+                <a href="#explorar" class="btn btn--primary">
+                  Explorar países
+                  <span data-lucide="arrow-right"></span>
+                </a>
+                <button type="button" id="hero-random-btn" class="btn btn--secondary">
+                  <span data-lucide="shuffle"></span>
+                  País aleatorio
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero__media">
+            <video
+              id="hero-video"
+              class="hero__video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="assets/images/hero-landscape-poster.webp"
+              width="1280"
+              height="720"
+              aria-label="Video aéreo panorámico de los acantilados de Moher sobre el océano Atlántico en Irlanda"
+            >
+              <source src="assets/images/hero-landscape.mp4" type="video/mp4" />
+            </video>
+            <button
+              type="button"
+              id="hero-video-toggle"
+              class="hero__video-toggle"
+              aria-label="Pausar video panorámico"
+              aria-pressed="false"
+            >
+              <span class="hero__video-icon-pause" data-lucide="pause"></span>
+              <span class="hero__video-icon-play" data-lucide="play"></span>
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Estadísticas globales calculadas dinámicamente -->
+      <section id="estadisticas" class="stats-band" aria-label="Indicadores globales de cobertura">
+        <div class="container">
+          <div class="stats-bar">
+            <dl class="stats-grid">
+              <div class="stat-item">
+                <dt class="stat-item__label">Países y territorios</dt>
+                <dd id="stat-countries" class="stat-item__value">—</dd>
+              </div>
+              <div class="stat-item">
+                <dt class="stat-item__label">Continentes</dt>
+                <dd id="stat-continents" class="stat-item__value">—</dd>
+              </div>
+              <div class="stat-item">
+                <dt class="stat-item__label">Población mundial estimada</dt>
+                <dd id="stat-population" class="stat-item__value">—</dd>
+              </div>
+            </dl>
+            <div id="data-source-pill" class="source-pill" aria-live="polite">
+              <span class="source-pill__dot" aria-hidden="true"></span>
+              <span id="data-source-text">Sincronizando datos geográficos…</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Explorador interactivo de países -->
+      <section id="explorar" class="explorer" aria-labelledby="explorer-title">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header__copy">
+              <h2 id="explorer-title" class="section-title">Explorador de países</h2>
+              <p class="section-lead">
+                Busca por país, capital, idioma o moneda, filtra por continente y compara dos territorios lado a lado.
+              </p>
+            </div>
+            <div class="section-header__actions">
+              <button type="button" id="open-compare-btn" class="btn btn--secondary">
+                <span data-lucide="arrow-left-right"></span>
+                Comparar países
+              </button>
+              <button type="button" id="explorer-random-btn" class="btn btn--emerald">
+                <span data-lucide="compass"></span>
+                Descubrir país aleatorio
+              </button>
+            </div>
+          </div>
+
+          <div class="explorer-toolbar" role="search" aria-label="Búsqueda y filtrado de países">
+            <div class="toolbar-top">
+              <div class="control-group control-group--search">
+                <label for="search-input" class="field-label">Buscar país, capital, idioma o moneda</label>
+                <div class="search-field">
+                  <span class="search-field__icon" data-lucide="search"></span>
+                  <input
+                    type="search"
+                    id="search-input"
+                    class="search-field__input"
+                    placeholder="Ej. Colombia, Tokio, euro, quechua..."
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <button
+                    type="button"
+                    id="clear-search-btn"
+                    class="search-field__clear"
+                    aria-label="Limpiar búsqueda"
+                    hidden
+                  >
+                    <span data-lucide="x"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="control-group control-group--sort">
+                <label for="sort-select" class="field-label">Ordenar por</label>
+                <div class="select-field">
+                  <select id="sort-select" class="select-field__input">
+                    <option value="name-asc">Alfabético (A–Z)</option>
+                    <option value="name-desc">Alfabético (Z–A)</option>
+                    <option value="pop-desc">Mayor población</option>
+                    <option value="pop-asc">Menor población</option>
+                    <option value="area-desc">Mayor superficie (km²)</option>
+                    <option value="area-asc">Menor superficie (km²)</option>
+                  </select>
+                  <span class="select-field__chevron" data-lucide="chevron-down"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="toolbar-bottom">
+              <div class="continent-filter-wrap">
+                <span class="field-label field-label--inline">Continente y guardados</span>
+                <div id="continent-filters" class="continent-pills" role="group" aria-label="Filtrar por continente o guardados">
+                  <button type="button" class="filter-pill is-active" data-region="all" aria-pressed="true">
+                    Todos <span class="filter-pill__count" data-count-for="all"></span>
+                  </button>
+                  <button type="button" class="filter-pill" data-region="América" aria-pressed="false">
+                    América <span class="filter-pill__count" data-count-for="América"></span>
+                  </button>
+                  <button type="button" class="filter-pill" data-region="Europa" aria-pressed="false">
+                    Europa <span class="filter-pill__count" data-count-for="Europa"></span>
+                  </button>
+                  <button type="button" class="filter-pill" data-region="Asia" aria-pressed="false">
+                    Asia <span class="filter-pill__count" data-count-for="Asia"></span>
+                  </button>
+                  <button type="button" class="filter-pill" data-region="África" aria-pressed="false">
+                    África <span class="filter-pill__count" data-count-for="África"></span>
+                  </button>
+                  <button type="button" class="filter-pill" data-region="Oceanía" aria-pressed="false">
+                    Oceanía <span class="filter-pill__count" data-count-for="Oceanía"></span>
+                  </button>
+                  <button type="button" class="filter-pill" data-region="Antártida" aria-pressed="false">
+                    Antártida <span class="filter-pill__count" data-count-for="Antártida"></span>
+                  </button>
+                  <button type="button" class="filter-pill filter-pill--saved" data-region="saved" aria-pressed="false">
+                    <span data-lucide="bookmark"></span>
+                    Guardados <span class="filter-pill__count" data-count-for="saved">0</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="results-meta">
+                <p id="results-summary" class="results-summary" aria-live="polite">
+                  Cargando catálogo mundial…
+                </p>
+                <button type="button" id="reset-filters-btn" class="link-reset" hidden>
+                  Restablecer filtros
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aviso de respaldo cuando la API no responde -->
+          <div id="api-fallback-banner" class="notice-banner" role="status" hidden>
+            <div class="notice-banner__content">
+              <span class="notice-banner__icon" data-lucide="alert-circle"></span>
+              <p id="api-fallback-message" class="notice-banner__text">
+                No fue posible conectar con el servicio remoto. Estás explorando el conjunto local completo de respaldo.
+              </p>
+            </div>
+            <button type="button" id="retry-api-btn" class="btn btn--secondary btn--sm">
+              <span data-lucide="refresh-cw"></span>
+              Reintentar conexión
+            </button>
+          </div>
+
+          <!-- Estado de carga -->
+          <div id="loading-state" class="countries-grid" aria-busy="true" aria-label="Cargando países">
+            <div class="country-skeleton" aria-hidden="true"></div>
+            <div class="country-skeleton" aria-hidden="true"></div>
+            <div class="country-skeleton" aria-hidden="true"></div>
+            <div class="country-skeleton" aria-hidden="true"></div>
+            <div class="country-skeleton" aria-hidden="true"></div>
+            <div class="country-skeleton" aria-hidden="true"></div>
+            <div class="country-skeleton" aria-hidden="true"></div>
+            <div class="country-skeleton" aria-hidden="true"></div>
+          </div>
+
+          <!-- Estado de error crítico -->
+          <div id="error-state" class="feedback-state" role="alert" hidden>
+            <span class="feedback-state__icon" data-lucide="alert-circle"></span>
+            <h3 class="feedback-state__title">No pudimos cargar los países</h3>
+            <p class="feedback-state__desc">
+              Ocurrió un problema inesperado al recuperar la información geográfica. Intenta reconectar para cargar el catálogo.
+            </p>
+            <button type="button" id="error-retry-btn" class="btn btn--primary">
+              <span data-lucide="refresh-cw"></span>
+              Reintentar carga
+            </button>
+          </div>
+
+          <!-- Estado vacío al filtrar o buscar -->
+          <div id="empty-state" class="feedback-state" hidden>
+            <span class="feedback-state__icon" data-lucide="globe"></span>
+            <h3 id="empty-state-title" class="feedback-state__title">Sin países coincidentes</h3>
+            <p id="empty-state-desc" class="feedback-state__desc">
+              No encontramos resultados con los filtros actuales. Prueba con otro término o limpia la selección.
+            </p>
+            <button type="button" id="empty-reset-btn" class="btn btn--secondary">
+              Mostrar todos los países
+            </button>
+          </div>
+
+          <!-- Grilla dinámica de países -->
+          <div id="countries-grid" class="countries-grid" hidden></div>
+
+          <!-- Paginación progresiva -->
+          <div id="pagination-bar" class="pagination-bar" hidden>
+            <button type="button" id="load-more-btn" class="btn btn--secondary">
+              Mostrar más países
+              <span id="remaining-count" class="btn__badge"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección de curiosidades geográficas y culturales verificables -->
+      <section id="curiosidades" class="curiosities" aria-labelledby="curiosities-title">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-header__copy">
+              <h2 id="curiosities-title" class="section-title">Curiosidades geográficas y culturales</h2>
+              <p class="section-lead">
+                Fenómenos territoriales, récords naturales y particularidades cartográficas documentadas en distintos rincones de la Tierra.
+              </p>
+            </div>
+          </div>
+
+          <div id="curiosities-featured" class="curiosities-featured"></div>
+          <div id="curiosities-compact" class="curiosities-compact"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#inicio" class="brand brand--footer" aria-label="ATLAS — Volver al inicio">
+              <picture class="brand__picture">
+                <source srcset="assets/icons/logo-atlas.webp" type="image/webp" />
+                <img
+                  src="assets/icons/logo-atlas.png"
+                  alt=""
+                  width="60"
+                  height="41"
+                  class="brand__mark brand__mark--footer"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <span class="brand__text">
+                <span class="brand__name">ATLAS</span>
+                <span class="brand__tagline">Explora el mundo</span>
+              </span>
+            </a>
+            <p class="footer-brand__desc">
+              Atlas digital en español dedicado a explorar la diversidad territorial, demográfica y cultural de los países del planeta.
+            </p>
+          </div>
+
+          <div class="footer-links-col">
+            <h3 class="footer-heading">Secciones</h3>
+            <ul class="footer-links">
+              <li><a href="#inicio">Inicio</a></li>
+              <li><a href="#explorar">Explorar países</a></li>
+              <li><a href="#curiosidades">Curiosidades</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links-col">
+            <h3 class="footer-heading">Fuentes de datos e iconos</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="https://restcountries.com/" target="_blank" rel="noopener noreferrer">
+                  REST Countries · Flag CDN
+                  <span data-lucide="arrow-up-right"></span>
+                </a>
+              </li>
+              <li>
+                <a href="https://countries.dev/" target="_blank" rel="noopener noreferrer">
+                  Countries.dev (ApiCountries abierto)
+                  <span data-lucide="arrow-up-right"></span>
+                </a>
+              </li>
+              <li>
+                <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer">
+                  Lucide Icons (ISC)
+                  <span data-lucide="arrow-up-right"></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-credits">
+            Medios reales de Wikimedia Commons: Wiebe de Jager (CC BY-SA 4.0, Acantilados de Moher), The TerraMar Project (CC BY 2.0, Bora Bora), Bernard Gagnon (CC BY-SA 3.0, Chimborazo), Diego Delso (CC BY-SA 4.0, Lago Titicaca), Christoph Strässler (CC BY-SA 4.0, Lago Moraine), Gobierno de Kiribati (CC BY 3.0, Tarawa Sur) y Siegfried Rabanser (CC BY-SA 2.0, Reinebringen).
+          </p>
+          <a href="#inicio" class="back-to-top">
+            <span data-lucide="arrow-up"></span>
+            Volver arriba
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Botón flotante discreto para volver arriba -->
+    <a
+      href="#inicio"
+      id="floating-top-btn"
+      class="floating-top"
+      aria-label="Volver arriba"
+      hidden
+    >
+      <span data-lucide="arrow-up"></span>
+    </a>
+
+    <!-- Modal accesible de detalle del país -->
+    <dialog id="country-modal" class="country-modal" aria-labelledby="modal-country-name">
+      <div class="modal-shell">
+        <div class="modal-header">
+          <div class="modal-identity">
+            <div class="modal-flag-frame">
+              <img id="modal-flag" src="" alt="" width="160" height="100" />
+            </div>
+            <div class="modal-title-group">
+              <div class="modal-badges">
+                <span id="modal-region-badge" class="region-badge"></span>
+                <span id="modal-code-badge" class="iso-badge"></span>
+              </div>
+              <h2 id="modal-country-name" class="modal-title"></h2>
+              <p id="modal-native-name" class="modal-subtitle"></p>
+            </div>
+          </div>
+
+          <div class="modal-header-actions">
+            <button
+              type="button"
+              id="modal-bookmark-btn"
+              class="modal-icon-btn"
+              aria-label="Guardar país en favoritos"
+              aria-pressed="false"
+            >
+              <span data-lucide="bookmark"></span>
+            </button>
+            <button
+              type="button"
+              id="modal-close-btn"
+              class="modal-close"
+              aria-label="Cerrar ficha del país"
+            >
+              <span data-lucide="x"></span>
+            </button>
+          </div>
+        </div>
+
+        <div id="modal-history-bar" class="modal-history-bar" hidden>
+          <button type="button" id="modal-back-btn" class="modal-back-btn">
+            <span data-lucide="arrow-left"></span>
+            <span id="modal-back-label">Volver al país anterior</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <dl class="modal-specs">
+            <div class="spec-card">
+              <dt class="spec-card__label">
+                <span data-lucide="map-pin"></span>
+                Capital
+              </dt>
+              <dd id="modal-capital" class="spec-card__value"></dd>
+            </div>
+
+            <div class="spec-card">
+              <dt class="spec-card__label">
+                <span data-lucide="users"></span>
+                Población
+              </dt>
+              <dd id="modal-population" class="spec-card__value"></dd>
+            </div>
+
+            <div class="spec-card">
+              <dt class="spec-card__label">
+                <span data-lucide="maximize-2"></span>
+                Superficie
+              </dt>
+              <dd id="modal-area" class="spec-card__value"></dd>
+            </div>
+
+            <div class="spec-card">
+              <dt class="spec-card__label">
+                <span data-lucide="languages"></span>
+                Idiomas
+              </dt>
+              <dd id="modal-languages" class="spec-card__value"></dd>
+            </div>
+
+            <div class="spec-card">
+              <dt class="spec-card__label">
+                <span data-lucide="coins"></span>
+                Monedas
+              </dt>
+              <dd id="modal-currencies" class="spec-card__value"></dd>
+            </div>
+
+            <div class="spec-card">
+              <dt class="spec-card__label">
+                <span data-lucide="globe"></span>
+                Ubicación geográfica
+              </dt>
+              <dd id="modal-location" class="spec-card__value"></dd>
+            </div>
+          </dl>
+
+          <!-- Indicador cartográfico vectorial de coordenadas -->
+          <div id="modal-geo-wrap" class="modal-geo-card" hidden>
+            <div class="modal-geo-card__info">
+              <h3 class="modal-extra__title">
+                <span data-lucide="compass"></span>
+                Posición en la retícula global
+              </h3>
+              <p id="modal-hemispheres" class="modal-extra__text"></p>
+            </div>
+            <div id="modal-geo-svg" class="modal-geo-svg" aria-hidden="true"></div>
+          </div>
+
+          <div id="modal-timezones-wrap" class="modal-extra">
+            <h3 class="modal-extra__title">
+              <span data-lucide="clock"></span>
+              Husos horarios
+            </h3>
+            <p id="modal-timezones" class="modal-extra__text"></p>
+          </div>
+
+          <div id="modal-borders-wrap" class="modal-extra" hidden>
+            <h3 class="modal-extra__title">
+              <span data-lucide="earth"></span>
+              Fronteras terrestres
+            </h3>
+            <div id="modal-borders" class="borders-list"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-footer__group">
+            <a
+              id="modal-map-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--secondary"
+            >
+              Ver en el mapa
+              <span data-lucide="arrow-up-right"></span>
+            </a>
+            <button type="button" id="modal-compare-btn" class="btn btn--secondary">
+              <span data-lucide="arrow-left-right"></span>
+              Comparar
+            </button>
+          </div>
+          <button type="button" id="modal-random-btn" class="btn btn--primary">
+            <span data-lucide="shuffle"></span>
+            Otro país aleatorio
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Modal comparador de países -->
+    <dialog id="compare-modal" class="country-modal country-modal--wide" aria-labelledby="compare-modal-title">
+      <div class="modal-shell">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <h2 id="compare-modal-title" class="modal-title">Comparador geográfico</h2>
+            <p class="modal-subtitle">Contrasta datos demográficos, superficie, lenguas y monedas de dos países.</p>
+          </div>
+          <button
+            type="button"
+            id="compare-close-btn"
+            class="modal-close"
+            aria-label="Cerrar comparador de países"
+          >
+            <span data-lucide="x"></span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="compare-selectors">
+            <div class="control-group">
+              <label for="compare-select-a" class="field-label">País A</label>
+              <div class="select-field">
+                <select id="compare-select-a" class="select-field__input"></select>
+                <span class="select-field__chevron" data-lucide="chevron-down"></span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="compare-swap-btn"
+              class="btn btn--secondary compare-swap-btn"
+              aria-label="Intercambiar países comparados"
+            >
+              <span data-lucide="arrow-left-right"></span>
+            </button>
+
+            <div class="control-group">
+              <label for="compare-select-b" class="field-label">País B</label>
+              <div class="select-field">
+                <select id="compare-select-b" class="select-field__input"></select>
+                <span class="select-field__chevron" data-lucide="chevron-down"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="compare-results" class="compare-results"></div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

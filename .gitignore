@@ -1,0 +1,19 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dependencias y logs locales (si se ejecutan herramientas de prueba)
+node_modules/
+npm-debug.log*
+*.log
+
+# Variables de entorno locales
+.env
+.env.local
